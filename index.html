@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Books - Empreendedorismo & Negócios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #8B1A2B;
+      --primary-dark: #6B1320;
+      --accent: #D4A0A0;
+      --accent-light: #F0E0E0;
+      --gradient-1: linear-gradient(135deg, #8B1A2B 0%, #C9405C 100%);
+      --gradient-2: linear-gradient(135deg, #D4A0A0 0%, #F0E0E0 100%);
+      --gradient-hero: linear-gradient(135deg, #120808 0%, #2A1015 50%, #120808 100%);
+      --dark: #120808;
+      --dark-card: #1E0E10;
+      --text: #F5F0F0;
+      --text-muted: #B8A0A0;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 20px 60px rgba(139, 26, 43, 0.2);
+      --shadow-hover: 0 30px 80px rgba(139, 26, 43, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED BACKGROUND ── */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-glow span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-glow span:nth-child(1) {
+      width: 600px;
+      height: 600px;
+      background: #8B1A2B;
+      top: -10%;
+      left: -5%;
+    }
+
+    .bg-glow span:nth-child(2) {
+      width: 500px;
+      height: 500px;
+      background: #D4A0A0;
+      bottom: -10%;
+      right: -5%;
+      animation-delay: -7s;
+    }
+
+    .bg-glow span:nth-child(3) {
+      width: 400px;
+      height: 400px;
+      background: #C9405C;
+      top: 40%;
+      left: 50%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(30px, -50px) scale(1.05);
+      }
+      50% {
+        transform: translate(-20px, 30px) scale(0.95);
+      }
+      75% {
+        transform: translate(40px, 20px) scale(1.02);
+      }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      background: var(--gradient-2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 50px;
+      background: rgba(139, 26, 43, 0.15);
+      border: 1px solid rgba(139, 26, 43, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #D4A0A0;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats div {
+      text-align: center;
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-stats span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .section-title .line {
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-1);
+      border-radius: 4px;
+      margin: 16px auto 0;
+    }
+
+    /* ── WHY E-BOOKS ── */
+    .why {
+      padding: 80px 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .why-card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .why-card:nth-child(1) .icon {
+      background: rgba(139, 26, 43, 0.15);
+      color: #D4A0A0;
+    }
+    .why-card:nth-child(2) .icon {
+      background: rgba(201, 64, 92, 0.15);
+      color: #E8B4B4;
+    }
+    .why-card:nth-child(3) .icon {
+      background: rgba(212, 160, 160, 0.15);
+      color: #F0E0E0;
+    }
+    .why-card:nth-child(4) .icon {
+      background: rgba(139, 26, 43, 0.1);
+      color: #D4A0A0;
+    }
+
+    .why-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── EBOOKS ── */
+    .ebooks {
+      padding: 80px 0;
+    }
+
+    .ebooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 40px;
+    }
+
+    .ebook-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .ebook-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .ebook-cover {
+      position: relative;
+      height: 320px;
+      background: var(--gradient-hero);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ebook-cover .cover-placeholder {
+      width: 180px;
+      height: 260px;
+      background: linear-gradient(145deg, #2A1015, #3E1820);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ebook-card:hover .cover-placeholder {
+      transform: scale(1.03) rotate(-2deg);
+    }
+
+    .cover-placeholder .cover-icon {
+      font-size: 3rem;
+      margin-bottom: 8px;
+      opacity: 0.3;
+    }
+
+    .cover-placeholder .cover-label {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: rgba(212, 160, 160, 0.15);
+      border: 1px solid rgba(212, 160, 160, 0.3);
+      color: #F0E0E0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .ebook-body {
+      padding: 32px;
+    }
+
+    .ebook-body .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .ebook-body .tag.personal {
+      background: rgba(139, 26, 43, 0.15);
+      color: #D4A0A0;
+      border: 1px solid rgba(139, 26, 43, 0.2);
+    }
+
+    .ebook-body .tag.business {
+      background: rgba(201, 64, 92, 0.15);
+      color: #E8B4B4;
+      border: 1px solid rgba(201, 64, 92, 0.2);
+    }
+
+    .ebook-body h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .ebook-body .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .ebook-body .price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #E8B4B4;
+      margin-bottom: 20px;
+    }
+
+    .ebook-body .price small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 8px;
+    }
+
+    .importance-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .importance-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .importance-list li:last-child {
+      border-bottom: none;
+    }
+
+    .importance-list li .check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(139, 26, 43, 0.15);
+      color: #D4A0A0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--gradient-1);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(139, 26, 43, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(139, 26, 43, 0.45);
+    }
+
+    .btn-accent {
+      background: var(--gradient-2);
+      color: #120808;
+      box-shadow: 0 8px 30px rgba(212, 160, 160, 0.3);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(212, 160, 160, 0.45);
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial {
+      padding: 60px 0 100px;
+      text-align: center;
+    }
+
+    .testimonial blockquote {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-muted);
+      position: relative;
+      padding: 0 24px;
+    }
+
+    .testimonial blockquote::before {
+      content: '\201C';
+      font-size: 4rem;
+      position: absolute;
+      top: -24px;
+      left: 0;
+      color: rgba(139, 26, 43, 0.25);
+      font-style: normal;
+    }
+
+    .testimonial cite {
+      display: block;
+      margin-top: 20px;
+      font-style: normal;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .testimonial cite span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .ebooks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ebook-cover {
+        height: 240px;
+      }
+
+      .ebook-cover .cover-placeholder {
+        width: 140px;
+        height: 200px;
+      }
+
+      .ebook-body {
+        padding: 24px;
+      }
+
+      .why {
+        padding: 48px 0;
+      }
+
+      .ebooks {
+        padding: 48px 0;
+      }
+
+      .testimonial {
+        padding: 40px 0 60px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .ebook-body h3 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">E<span>Books</span></div>
+      <div style="font-size:0.85rem;color:var(--text-muted);">Empreendedorismo</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge"> Biblioteca Digital</div>
+      <h1>
+        Transforme sua mente<br>
+        <span class="highlight">e alcance o próximo nível</span>
+      </h1>
+      <p>
+        E-books práticos sobre empreendedorismo, negócios e crescimento pessoal
+        para ajudar você a sair do zero e escalar seus resultados.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <strong>50+</strong>
+          <span>Páginas de conteúdo</span>
+        </div>
+        <div>
+          <strong>100%</strong>
+          <span>Prático e aplicável</span>
+        </div>
+        <div>
+          <strong>Digital</strong>
+          <span>Receba na hora</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY E-BOOKS -->
+  <section class="why">
+    <div class="container">
+      <div class="section-title">
+        <h2>Por que ler e-books?</h2>
+        <p>Conhecimento é o maior investimento que você pode fazer.</p>
+        <div class="line"></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon"></div>
+          <h3>Aprendizado Acelerado</h3>
+          <p>Absorva anos de experiência em poucas horas de leitura focada.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon"></div>
+          <h3>Ideias Acionáveis</h3>
+          <p>Estratégias práticas que você pode aplicar imediatamente no seu negócio.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon"></div>
+          <h3>Crescimento Real</h3>
+          <p>Mude sua mentalidade e seus resultados com conteúdos transformadores.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon"></div>
+          <h3>Custo-Benefício</h3>
+          <p>Investimento mínimo com retorno potencialmente enorme para sua carreira.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-BOOKS -->
+  <section class="ebooks" id="ebooks">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nossos E-Books</h2>
+        <p>Escolha o próximo passo da sua jornada.</p>
+        <div class="line"></div>
+      </div>
+
+      <div class="ebooks-grid">
+
+        <!-- E-BOOK 1 -->
+        <div class="ebook-card">
+          <div class="ebook-cover">
+            <div class="cover-placeholder">
+              <img src="dozero.png" alt="Do Zero ao Mil" style="width:100%;height:100%;object-fit:cover;border-radius:12px;position:absolute;inset:0;">
+            </div>
+            <span class="cover-badge">Mais Vendido</span>
+          </div>
+          <div class="ebook-body">
+            <span class="tag personal">Crescimento Pessoal</span>
+            <h3>Do Zero ao Mil</h3>
+            <p class="subtitle">Crescimento pessoal e financeiro</p>
+            <div class="price">
+              MZN 400
+              <small>MZN 700</small>
+            </div>
+            <ul class="importance-list">
+              <li>
+                <span class="check">✓</span>
+                Aprenda a organizar suas finanças pessoais e sair do vermelho
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Desenvolva uma mentalidade de abundância e crescimento
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Crie múltiplas fontes de renda do zero
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Domine a arte de fazer o dinheiro trabalhar para você
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Construa um plano de ação para alcançar a liberdade financeira
+              </li>
+            </ul>
+            <a href="https://pay.tutora.co.mz/9dc06369c0b0456897fa5a5c23884a80" class="btn btn-primary" target="_blank">
+              Comprar Agora
+            </a>
+          </div>
+        </div>
+
+        <!-- E-BOOK 2 -->
+        <div class="ebook-card">
+          <div class="ebook-cover">
+            <div class="cover-placeholder">
+              <img src="como.png" alt="Como Elevar o Seu Negócio" style="width:100%;height:100%;object-fit:cover;border-radius:12px;position:absolute;inset:0;">
+            </div>
+            <span class="cover-badge">Lançamento</span>
+          </div>
+          <div class="ebook-body">
+            <span class="tag business">Negócios</span>
+            <h3>Como Elevar o Seu Negócio</h3>
+            <p class="subtitle">para o próximo nível</p>
+            <div class="price">
+              MZN 258
+              <small>MZN 500</small>
+            </div>
+            <ul class="importance-list">
+              <li>
+                <span class="check">✓</span>
+                Estratégias de marketing digital para escalar suas vendas
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Como construir uma marca forte e memorável no mercado
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Sistema de gestão financeira para pequenos negócios
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Técnicas de liderança para motivar e engajar seu time
+              </li>
+              <li>
+                <span class="check">✓</span>
+                Como inovar e se destacar da concorrência
+              </li>
+            </ul>
+            <a href="https://pay.tutora.co.mz/ea5dfc280beb4f088221ae49711cbeb9" class="btn btn-accent" target="_blank">
+              Comprar Agora
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="container">
+      <div class="section-title">
+        <h2>O que nossos leitores dizem</h2>
+        <div class="line"></div>
+      </div>
+      <blockquote>
+        Esses e-books mudaram completamente minha forma de enxergar os negócios.
+        Em apenas 3 meses consegui aplicar as estratégias e dobrar meu faturamento.
+        <cite>
+          Carlos Mendes
+          <span>Empreendedor digital</span>
+        </cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 E-Books Empreendedorismo. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>
